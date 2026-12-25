@@ -60,7 +60,7 @@ Examples: deslop (text in, rewrite out), code generators, formatters.
 Approach: Standard grind loop. No adaptation needed.
 
 **Type B: Interactive workflow with testable output.** The skill has an interactive phase (questions, exploration, scope negotiation) but produces a concrete artifact at the end (a spec, a review, an explanation, a memory entry).
-Examples: vet-idea (interview then spec), expert-review (persona selection then review), explain-system (exploration then explanation), remember (scan then routing decisions).
+Examples: vet-idea (interview then spec), expert-review (persona selection then review), explain-system (exploration then explanation), pr-preflight (checks then verdict).
 Approach: **Bypass the interactive phase. Test the output generation.**
 - For interview skills: provide pre-made context instead of running the interview. Use "just write the spec" or "skip questions" paths.
 - For exploration skills: point at a known codebase and let it run the non-interactive path.
