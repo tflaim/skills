@@ -13,8 +13,9 @@ from pathlib import Path
 
 EXPECTED = {
     "baton", "ci-and-perf-audit", "codebase-slop-audit", "deslop", "eli5",
-    "expert-review", "explain-system", "pr-preflight", "pr-review-feedback",
-    "skill-forge", "skill-grinder", "test-suite-prune", "vet-idea",
+    "expert-review", "explain-system", "friction", "friction-triage",
+    "pr-preflight", "pr-review-feedback", "skill-forge", "skill-grinder",
+    "test-suite-prune", "vet-idea",
 }
 USER_INVOKED = {
     "baton", "eli5", "expert-review", "skill-forge", "skill-grinder", "vet-idea",
@@ -23,7 +24,7 @@ GROUPS = {
     "Audits": ["codebase-slop-audit", "test-suite-prune", "ci-and-perf-audit"],
     "Software delivery": ["pr-preflight", "pr-review-feedback"],
     "Thinking and review": ["vet-idea", "expert-review", "explain-system"],
-    "Agent operations": ["baton", "skill-grinder", "skill-forge"],
+    "Agent operations": ["baton", "friction", "friction-triage", "skill-grinder", "skill-forge"],
     "Writing": ["deslop", "eli5"],
 }
 TEXT_SUFFIXES = {".md", ".yaml", ".yml", ".json", ".py", ".txt"}

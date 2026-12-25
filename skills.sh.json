@@ -30,9 +30,11 @@
     },
     {
       "title": "Agent operations",
-      "description": "Transfer work and improve agent skills.",
+      "description": "Transfer work, log and triage friction, and improve agent skills.",
       "skills": [
         "baton",
+        "friction",
+        "friction-triage",
         "skill-grinder",
         "skill-forge"
       ]

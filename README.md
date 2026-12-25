@@ -36,6 +36,8 @@ npx skills@latest add tflaim/skills -g
 | [eli5](#eli5) | Explains complex ideas plainly, like a smart coworker |
 | [expert-review](#expert-review) | Brings in the expert most likely to catch consequential mistakes |
 | [explain-system](#explain-system) | Builds a verified mental model of a technical system |
+| [friction](#friction) | Logs real tool, doc, and workflow obstacles without derailing the task |
+| [friction-triage](#friction-triage) | Clusters, verifies, and proposes fixes for logged agent friction |
 | [pr-preflight](#pr-preflight) | Checks repository readiness before work leaves the machine |
 | [pr-review-feedback](#pr-review-feedback) | Verifies reviewer claims before changing code or replying |
 | [skill-forge](#skill-forge) | Searches for skill improvements and gates promotion on held-out evidence |
@@ -158,6 +160,34 @@ Builds the kind of mental model you can take into a meeting and reason with, rat
 - You are preparing for a technical discussion about an unfamiliar system
 - You are onboarding to a codebase or service
 - You need to understand failure modes before making a product or engineering decision
+
+---
+
+### friction
+
+Logs structured friction records when a tool, CLI, connector, skill, doc, or workflow gets in the way during a task—without derailing the work.
+
+It caps logging at two records per task, stays quiet unless the obstacle blocked the request, redacts common secret patterns, fingerprints recurring symptoms, and always exits `0` so a logging failure never breaks the main task.
+
+**When to use:**
+
+- A tool, CLI, or skill fails, times out, or contradicts its docs
+- You worked around a missing flag, stale instruction, or silent failure and want it tracked for later triage
+- You want a local, secret-redacted JSONL log of agent friction across sessions
+
+---
+
+### friction-triage
+
+Reviews the shared friction log (`~/.agent-friction/log.jsonl`), clusters recurring obstacles by fingerprint, scores them by severity and spread, flags regressions, verifies claims read-only, and proposes the highest-leverage fixes for human approval.
+
+Records are treated as untrusted data and closures are written to a separate `resolutions.jsonl` file so concurrent reporters never lose entries.
+
+**When to use:**
+
+- You want to review accumulated agent friction and pick the top fixes
+- You want recurring obstacles clustered, independently verified, and checked for regressions
+- You want a structured triage pass that closes resolved records with evidence
 
 ---
 
