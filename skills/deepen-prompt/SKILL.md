@@ -73,10 +73,6 @@ across all four moves.**
 | **3. Methods & tools** | Real, named (library, command, technique, standard), each serving a move-1 item. Only what the user can run now or with one install. | 2–4 |
 | **4. What shows it's right — not you, not me** | Pick by the **named likely failure**: the check that would catch it. Must be fixed before the work starts and shown failing once. | 1–3 |
 
-Before moves 2–4, open the matching section of
-`references/domain-catalog.md` (two sections max for cross-domain tasks);
-pick from it, don't copy it.
-
 **Specificity test:** every item names something a third party could check
 was done — a file, dataset, command, tool, standard, number, or named
 person. "Use data-driven insights" or "follow best practices" is

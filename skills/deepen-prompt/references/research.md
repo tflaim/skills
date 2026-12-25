@@ -111,15 +111,13 @@ and privacy limits on workspace grounding.
 
 ## Tests that shaped v2–v4
 
-Head-to-head runs on three real projects (an open-source LLM-council app; two
-private projects: an AI receptionist's pilot pricing and a pre-launch B2B
-company's LinkedIn post): v1 kept
-the deliverable but lost to controls on *digging*, because "never paste
-record contents" was read as "don't read records". v2 added "read one
-actual instance of raw data + the project's own plans" and the Found line,
-which closed the gap. Length caps were overrun whenever agents estimated
-instead of measuring, hence the `wc -w` step. Details: `tests/results.md`
-in the repo.
+Head-to-head runs on real projects (an open-source app, pricing analysis, and
+draft marketing copy): v1 kept the deliverable but lost to controls on
+*digging*, because "never paste record contents" was read as "don't read
+records". v2 added "read one actual instance of raw data + the project's own
+plans" and the Found line, which closed the gap. Length caps were overrun
+whenever agents estimated instead of measuring, hence the pre-send checker
+step.
 
 ## Baseline tests that shaped the skill
 
