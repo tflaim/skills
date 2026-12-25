@@ -4,6 +4,7 @@ description: >-
   Write a state-transfer document so another agent or tool (Codex, Cursor, a later session) can
   resume active work when context is bloated. Writes the document only. Adapts to a named target
   or stays tool-agnostic.
+disable-model-invocation: true
 ---
 You are writing a **state-transfer document**, not a conversation summary. The receiver needs to *act*, not reconstruct what happened.
 

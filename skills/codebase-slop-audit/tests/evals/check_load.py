@@ -5,7 +5,7 @@ import subprocess
 import sys
 import tempfile
 
-script = Path(__file__).parents[1] / 'scripts/tally.py'
+script = Path(__file__).parents[2] / 'scripts/tally.py'
 with tempfile.TemporaryDirectory() as directory:
     root = Path(directory)
     (root/'sample.txt').write_text('one\ntwo\n')

@@ -47,8 +47,12 @@ jobs:
         env:
           PYTHONDONTWRITEBYTECODE: "1"
         run: |
+          python3 -m unittest discover -s tests -v
+          python3 -m unittest discover -s skills/deslop/tests -v
           python3 -m unittest discover -s skills/skill-grinder/tests -v
           python3 -m unittest discover -s skills/skill-forge/tests -v
+          python3 skills/codebase-slop-audit/tests/evals/check_tally.py
+          python3 skills/codebase-slop-audit/tests/evals/check_load.py
 
       - name: Assert skills CLI discovers the complete catalog
         env:

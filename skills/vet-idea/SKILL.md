@@ -2,7 +2,8 @@
 name: vet-idea
 description: >-
   Stress-test a new direction or an existing spec through a Quick or Deep interview and write the
-  result to a spec with supported decisions, open questions, and execution guidance. For
+  result to a spec with supported decisions, open questions, and execution guidance.
+disable-model-invocation: true
 ---
 
 ## Purpose

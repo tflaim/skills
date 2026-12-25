@@ -1,7 +1,7 @@
 import unittest
 from pathlib import Path
 
-SKILL = Path(__file__).resolve().parents[1] / "reference" / "detectors.md"
+SKILL = Path(__file__).resolve().parents[1] / "references" / "detectors.md"
 
 
 class TestDeslopPlainSpeech(unittest.TestCase):

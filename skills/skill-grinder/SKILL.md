@@ -4,6 +4,7 @@ description: >-
   Grind an existing skill through an autonomous, multi-experiment mutation loop when repeated
   failures need broader search than skill-forge's bounded, gated edits. Not for purely interactive
   skills with no scorable output (use expert-review).
+disable-model-invocation: true
 ---
 # Autoresearch for Skills
 
