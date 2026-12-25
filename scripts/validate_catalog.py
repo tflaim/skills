@@ -27,7 +27,6 @@ TEXT_SUFFIXES = {".md", ".yaml", ".yml", ".json", ".py", ".txt"}
 # Generic leak patterns only: this file must not name any skill, tool, or
 # employer that is not part of the public catalog.
 FORBIDDEN_PATTERNS = {
-    r"\btalk-like-[a-z]+\b": "personal voice skill reference",
     r"~/(?:handoffs|notes|journal)\b": "personal home-directory path",
     r"\b[A-Za-z0-9._%+-]+@(?!example\.com\b)[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b": "email address",
 }
