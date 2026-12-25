@@ -1,0 +1,29 @@
+{
+  "name": "tflaim-skills",
+  "displayName": "tflaim/skills",
+  "version": "1.0.0",
+  "description": "Practical, eval-tested skills for AI coding agents: audits, software delivery, thinking and review, agent operations, writing, and film direction.",
+  "author": {
+    "name": "Thomas Flaim"
+  },
+  "homepage": "https://skills.sh/tflaim/skills",
+  "repository": "https://github.com/tflaim/skills",
+  "license": "MIT",
+  "keywords": [
+    "skills",
+    "agents",
+    "audits",
+    "review",
+    "writing",
+    "film"
+  ],
+  "category": "developer-tools",
+  "tags": [
+    "audits",
+    "review",
+    "workflow",
+    "writing",
+    "film"
+  ],
+  "skills": "./skills/"
+}

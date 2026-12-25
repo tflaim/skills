@@ -1,0 +1,4 @@
+interface:
+  display_name: "Film Director"
+  short_description: "Direct an original short from first idea to final cut"
+  default_prompt: "Use $film-director to turn this brief into a short film. Work back from what viewers should remember, then make and review the cut."

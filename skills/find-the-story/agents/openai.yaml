@@ -1,0 +1,4 @@
+interface:
+  display_name: "Find the Story"
+  short_description: "Find the human story and the moment that proves it"
+  default_prompt: "Use $find-the-story to find competing stories in this material and recommend the one with the strongest visible payoff."

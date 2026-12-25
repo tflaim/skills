@@ -48,6 +48,7 @@ jobs:
           PYTHONDONTWRITEBYTECODE: "1"
         run: |
           python3 -m unittest discover -s tests -v
+          python3 -m unittest discover -s skills/deepen-prompt/tests -v
           python3 -m unittest discover -s skills/deslop/tests -v
           python3 -m unittest discover -s skills/friction/tests -v
           python3 -m unittest discover -s skills/friction-triage/tests -v

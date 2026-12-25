@@ -1,0 +1,4 @@
+interface:
+  display_name: "First Viewing"
+  short_description: "See what a first-time viewer can actually follow"
+  default_prompt: "Use $first-viewing to tell me what you understood, where you got lost and what stayed with you after one pass."
