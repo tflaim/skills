@@ -1,9 +1,9 @@
 ---
 name: skill-grinder
 description: >-
-  Grind an existing skill through an autonomous mutation loop when repeated failures need broader
-  search. Route pure generators to direct evaluation, artifact-producing workflows to stable-artifact
-  evaluation, and purely interactive workflows to expert review.
+  Grind an existing skill through an autonomous, multi-experiment mutation loop when repeated
+  failures need broader search than skill-forge's bounded, gated edits. Not for purely interactive
+  skills with no scorable output (use expert-review).
 ---
 # Autoresearch for Skills
 
@@ -175,7 +175,7 @@ Run the skill AS-IS before changing anything. This is experiment #0.
 5. Create `pair-manifest.tsv` from the frozen applicability matrix. Include one row for every optimization or validation input, sample index, and applicable criterion that each mutation must compare, including the canonical input and criterion hashes from the decision contract. Before running the baseline, commit both artifacts with `python3 <skill-directory>/scripts/validate_pair_ledger.py --manifest pair-manifest.tsv --manifest-commitment pair-manifest.sha256 --decision-contract decision-contract.json --decision-contract-commitment decision-contract.sha256 --commit-manifest`. Changing either artifact after this commitment requires a fresh run directory.
 6. Create cumulative `pair-ledger.tsv` and `resample-ledger.tsv` with only their headers. Candidate comparison rows go in the pair ledger; repeated noise-adjudication rows go in the resample ledger. Every experiment requires the frozen `pair-manifest.sha256` commitment and verifies the input and rubric commitments against `decision-contract.json`.
 7. Run the skill `samples_per_input` times for every optimization and validation input.
-8. Score every output against every applicable eval. For MECHANICAL evals, run the verification command. For LLM-JUDGED evals, use deterministic or low-variance settings when the runtime supports them, and apply the rubric consistently.
+8. Score every output against every applicable eval. For MECHANICAL evals, run the verification command. For LLM-JUDGED evals, apply the rubric consistently; anchored pair comparison and the measured noise band absorb scorer variance.
 9. Record optimization and validation baseline scores separately.
 10. Do not reveal or run locked tests in the optimizer context. Record the manifest hash and isolation mechanism for the external final evaluator.
 
@@ -269,7 +269,7 @@ This is the core autoresearch loop. Runs autonomously within the budget cap.
 | Budget cap reached | Stop. Proceed to final evaluation. |
 | 95%+ pass rate for 3 consecutive experiments | Stop. Diminishing returns. |
 | 5 consecutive Rejected mutations | Stop. Report: "5 consecutive mutations failed to improve the score. Remaining failures may need structural changes to the skill, not prompt tweaks. Review the changelog and consider a different approach." |
-| 3 consecutive Rejected mutations | Double the analysis time before the next mutation. Re-read all failing outputs from scratch and choose a different improvement axis. |
+| 3 consecutive Rejected mutations | Re-read all failing outputs from scratch and choose a different improvement axis before the next mutation. |
 | Score crosses 85% | Notify: "Score crossed 85%. Remaining gains will be harder. Each percent from here costs more experiments. [X] experiments remain in budget." |
 
 **If you run out of ideas before hitting a stop condition:** Re-read the failing outputs. Derive one new hypothesis from prior near misses, but change only one behavior in the next experiment. Try removing things instead of adding them. Try a completely different approach to the same problem.

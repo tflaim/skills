@@ -12,10 +12,12 @@ from pathlib import Path
 
 
 EXPECTED = {
-    "baton", "deslop", "eli5", "expert-review", "explain-system", "pr-preflight",
-    "pr-review-feedback", "skill-forge", "skill-grinder", "vet-idea",
+    "baton", "ci-and-perf-audit", "codebase-slop-audit", "deslop", "eli5",
+    "expert-review", "explain-system", "pr-preflight", "pr-review-feedback",
+    "skill-forge", "skill-grinder", "test-suite-prune", "vet-idea",
 }
 GROUPS = {
+    "Audits": ["codebase-slop-audit", "test-suite-prune", "ci-and-perf-audit"],
     "Software delivery": ["pr-preflight", "pr-review-feedback"],
     "Thinking and review": ["vet-idea", "expert-review", "explain-system"],
     "Agent operations": ["baton", "skill-grinder", "skill-forge"],
@@ -30,6 +32,11 @@ FORBIDDEN_TEXT = {
     "pre-" + "grinder": "backup snapshot name",
     "public-" + "eval": "local evaluation directory",
     "domain-routed-" + "intent-analyzer": "local component identifier",
+    "talk-like-" + "tommy": "personal sibling skill",
+    "pass" + "thebaton": "personal sibling skill",
+    "cm" + "ux": "local tool setup",
+    "writing-for-" + "agents": "unpublished sibling skill",
+    "Skill(" + "friction)": "personal friction log",
 }
 FORBIDDEN_NAMES = {".DS_Store", "__pycache__"}
 ANSI = re.compile(r"\x1b\[[0-?]*[ -/]*[@-~]")

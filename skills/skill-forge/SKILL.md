@@ -1,6 +1,6 @@
 ---
 name: skill-forge
-description: Forge an existing skill through bounded quality, compression, or exploratory mutations; accept changes only when the selected mode's held-out evidence gate passes.
+description: Forge an existing skill through bounded quality, compression, or exploratory mutations; accept changes only when the selected mode's held-out evidence gate passes. Use skill-grinder instead when repeated failures need a broader autonomous multi-experiment search.
 ---
 
 # Skill Forge

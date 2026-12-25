@@ -1,11 +1,9 @@
 ---
 name: vet-idea
 description: >-
-  Stress-test a new direction or an existing spec through a Quick or Deep interview, then capture
-  supported decisions, unresolved questions, and execution guidance.
+  Stress-test a new direction or an existing spec through a Quick or Deep interview and write the
+  result to a spec with supported decisions, open questions, and execution guidance. For
 ---
-
-Inspired by [Thariq's spec-based workflow](https://x.com/trq212/status/2005315279455142243).
 
 ## Purpose
 
@@ -43,7 +41,7 @@ Default to recommending Quick. The user opts into depth.
 
 ## Interview
 
-Walk the decision tree relentlessly one question at a time. Use the environment's structured-choice input capability when available, otherwise present numbered options inline. Mark one option "(Recommended)" first. Explore the codebase before asking anything you could answer yourself. Read at most 8-10 files in full and follow at most 3 import hops unless the user requests more; stop when additional exploration no longer changes a question or answer. Park unknowns as Open Questions rather than forcing decisions. Reference existing files when relevant so the execution session has them.
+Walk the decision tree relentlessly one question at a time. Use the environment's structured-choice input capability when available, otherwise present numbered options inline. Mark one option "(Recommended)" first. Explore the codebase before asking anything you could answer yourself, and stop exploring when more reading would no longer change a question or answer. Park unknowns as Open Questions rather than forcing decisions. Reference existing files when relevant so the execution session has them.
 
 Quick mode is complete after 8-12 rounds when every high-risk dimension surfaced so far is decided, explicitly out of scope, or recorded as an Open Question. Deep mode runs at least 8 rounds and ends only when every surfaced dimension has one of those states and two consecutive answers add no requirement, challenged assumption, risk, or Open Question.
 
@@ -82,7 +80,7 @@ budget is 30s)."]
 [Include items from early termination if applicable]
 
 ## Execution Guidance
-[See below]
+[Suggested order of operations, key files to read first, testing strategy, and only tools that exist in the execution environment]
 
 ## Context Files
 [Referenced files, designs, code, docs from the interview]
@@ -99,6 +97,8 @@ budget is 30s)."]
 - Any other domain-specific sections that emerged naturally
 
 Include only sections supported by relevant interview content.
+
+When writing Execution Guidance, Context Files, and the starter prompt, give the execution session a checkable next action and named files to read. Keep this skill's section contract.
 
 ## Save and Offer Next Steps
 

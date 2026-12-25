@@ -21,7 +21,7 @@ Pass only when:
 
 If the current source truth cannot be checked, stop and say what is missing. Do not implement from the review text alone.
 
-If the input has no adjudicable claims (e.g. only "CC reviewed this") or no checkable source, do not emit a claim table or the full output shape. Reply in under 80 words: name what is missing (the specific reviewer findings, and the PR/branch or code to verify against) and ask for it. Do not fabricate an adjudication.
+If the input has no adjudicable claims (e.g. only "CC reviewed this") or no checkable source, do not emit a claim table or the full output shape. Reply briefly: name what is missing (the specific reviewer findings, and the PR/branch or code to verify against) and ask for it. Do not fabricate an adjudication.
 
 ## Workflow
 
@@ -59,11 +59,11 @@ If the input has no adjudicable claims (e.g. only "CC reviewed this") or no chec
    - rerun after fixes
 8. Build response state before drafting or posting:
    - report an `Action state` block with separate `Authorization`, `Runtime capability`, `Completed actions`, and `Pending or not authorized` lines; never infer completion or use placeholders
-   - choose one response mode from those facts: `posted` only after an actual PR write; `ready to post` when posting is authorized and capable and prerequisites are complete; `after completion` when posting is authorized and capable but prerequisites remain; `current state` when posting is forbidden or unavailable
+   - choose one response mode from those facts: `ready to post` when posting is authorized and capable and prerequisites are complete; `hold until complete` when posting is authorized and capable but prerequisites remain; `current state` when posting is forbidden or unavailable. (`posted` is not selectable here; it is what you report in step 9 after an actual PR write.)
    - in `current state`, the exact response must mirror completed and pending actions and say it was not posted
-   - in `after completion`, keep pending facts outside the draft; the exact response describes prerequisites as completed without placeholders
-9. Respond on the PR only when the user has authorized PR writes and the runtime has write access:
-   - label the response mode and keep the exact response consistent with the action state
+   - in `hold until complete`, do not draft the comment yet. Name the outstanding prerequisites, finish them, then re-enter this step. Never write a draft that describes an unfinished prerequisite as done, even one you intend to finish before posting
+9. Produce the response. Write the PR comment in plain, direct language before posting or showing the draft. If the user has authorized PR writes and the runtime has write access, post it and label the mode `posted`. Otherwise output it as a draft, make no external write, and label the mode `current state`:
+   - keep the exact response consistent with the action state
    - summarize accepted fixes and commit hash when available
    - list validation commands or results
    - mention declined/deferred findings briefly with rationale
@@ -74,8 +74,12 @@ If the input has no adjudicable claims (e.g. only "CC reviewed this") or no chec
 
 - Do not batch-apply reviewer suggestions.
 - Do not treat confident wording as evidence.
+- Do not turn optional suggestions into scope creep unless the current PR needs them.
+- Do not weaken the original ticket silently to satisfy a reviewer. Name the tradeoff.
+- Do not claim a finding is fixed until code and tests prove the accepted contract.
 - Do not hide behavior changes inside a generic “address review” comment.
 - Do not write to a PR without user authorization and confirmed write access.
+- Treat `pr-review-feedback: ...` as assistant-only execution metadata. Never include it in a PR comment body.
 
 ## Output Shape
 

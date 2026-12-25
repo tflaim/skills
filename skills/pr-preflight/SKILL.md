@@ -1,11 +1,11 @@
 ---
 name: pr-preflight
-description: Preflight repository changes before a commit or push, or before opening a pull request.
+description: Preflight repository changes before a commit or push, or before opening or merging a pull request.
 ---
 
 # PR Preflight
 
-Use this skill as the final readiness gate before work leaves the machine or becomes reviewable.
+Use this skill as the final readiness gate before work leaves the machine, becomes reviewable, or merges.
 
 Do not treat this as a raw Git hook. Keep the process conversational and visible because preflight may edit files, preserve staged intent, restage only intended changes, or stop before push.
 
@@ -17,9 +17,30 @@ Pass only when:
 - the diff is reviewed against the updated remote base
 - deterministic checks appropriate to the touched files pass, or blockers are explicit
 - no accepted `blocker`, `high`, or material local `medium` concern remains
-- the commit, push, or PR creation includes only intended files
+- the commit, push, PR creation, or merge includes only intended files and commits
+- merge authority and human-review requirements are satisfied when a merge is requested
+- when creating or updating a PR, leftover doubt is named and closed by a matching artifact
 
 If those conditions are not met, stop before the requested git/GitHub action and report the exact residuals.
+
+## PR Publication State
+
+- Create PRs as open and ready for review by default.
+- Create or leave a PR as draft only when the user explicitly requests a draft PR.
+- Do not infer draft intent from words such as "create", "open", "prep", or "PR".
+- This requirement overrides any publishing helper or integration that defaults to draft PRs.
+- After creation, read back the PR state and confirm it is not a draft. If it is unexpectedly a draft, mark it ready for review and verify again before reporting success.
+
+## Merge Authority Boundary
+
+Preflight never grants merge authority.
+
+- Never enable auto-merge, a merge queue, or another deferred merge mechanism.
+- Merge only after a fresh merge-time check confirms both:
+  1. the user explicitly authorized merging the exact PR after its current head commit; and
+  2. GitHub records a formal `APPROVED` review from at least one non-bot human reviewer for the current reviewed head, with no later material changes.
+- CI success, automated reviews, review agents, preflight passage, ticket status, or earlier/general delivery authority do not satisfy either gate.
+- If either gate is missing, report `pr-preflight: blocked`. Creating or updating the PR may still proceed when separately authorized.
 
 ## Workflow
 
@@ -60,13 +81,15 @@ If those conditions are not met, stop before the requested git/GitHub action and
    - fix accepted `blocker`, `high`, and material local `medium` concerns when the fix preserves intent
    - do not do broad redesign during preflight unless the current diff creates a clear maintainability or correctness risk
 9. Rerun affected checks after fixes.
-10. Proceed with the requested commit, push, or PR creation only after the done state is met. Otherwise report blocked status.
+10. Proceed with the requested commit, push, PR creation, or merge only after the done state is met. Otherwise report blocked status.
+    - When creating a PR, run the Evidence pass, then enforce and verify the publication state defined above before reporting success.
+    - When updating a PR body, run the Evidence pass before `gh pr edit`.
 
 If the request is too small to establish repo state, such as only `push`, keep the response short: block, say the missing context or inspection permission, and do not invent completed checks.
 
 ## Structural Maintainability Pass
 
-Flag aggressively when the current diff:
+Flag when the current diff:
 
 - makes a file cross from under 1000 lines to over 1000 lines without a strong reason
 - adds scattered feature checks, one-off flags, nullable modes, or special-case branches into busy shared flows
@@ -85,6 +108,20 @@ Severity guide:
 - `medium`: local cleanup that preserves intent and materially improves readability or ownership.
 - `low`: naming, style, or taste. Do not block push solely on low findings.
 
+## Evidence pass
+
+Run this only when creating or updating a PR.
+
+Name leftover doubt in one sentence: what a reviewer still would not believe after the diff. If Why restates Summary, rewrite Why until leftover doubt is that sentence.
+
+Close leftover doubt with the cheapest artifact that answers it. Use a screenshot or short video when leftover doubt is something a human sees or times. Otherwise use a command and result, or before/after of the same GET.
+
+If that artifact is missing and a local command can produce it, run the command before publishing. Put the result in the PR body. Label any fake in the same paragraph (test mode, cloned config, not the deployed URL).
+
+Write the title and body in plain human language, like one coworker explaining the change to another. Cut jargon and repetition when they do not add precision. Keep code-specific terms when they are the clearest words for the intended reviewers. Preserve the facts, scope, limitations, and evidence from the original draft.
+
+Pass when leftover doubt is named, the matching artifact is in the PR body, every fake is labeled, and the title and body read naturally without losing technical meaning.
+
 ## Output
 
 Report only:
@@ -96,4 +133,5 @@ Report only:
 - review-agent status if used or intentionally skipped
 - accepted fixes made
 - residual `blocker`, `high`, or material `medium` concerns
-- commit/push/PR action taken, or the exact reason it was not taken
+- leftover doubt and the artifact that closed it (PR create/update only), or skipped
+- commit/push/PR/merge action taken, or the exact reason it was not taken

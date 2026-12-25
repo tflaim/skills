@@ -39,7 +39,7 @@ After initial exploration (Phase 2), if the target is large (3+ major subsystems
 
 > "This system has [N] major subsystems: [list]. I can give you an overview of all of them, or go deep on one or two. What's most useful given [their stated motivation]?"
 
-Never produce a 3000-token explanation when the user only needed one subsystem.
+Size the explanation to the scope the user chose; one subsystem gets one subsystem's worth.
 
 ### Non-Code Targets
 
@@ -81,8 +81,7 @@ Exploration checklist:
 
 ### Depth Limits
 
-- **Stop at 3 hops of import chains** from the entry point unless the user asked for more (barrel/index re-exports don't count as a hop)
-- **Read no more than 8-10 files in full**. Stop when your mental model can predict what the next file holds, not when you run out of files. If you can't determine the architecture from 8-10 files, say so and ask the user which component to focus on
+- **Stop exploring when your mental model can predict what the next file holds**, not when you run out of files; barrel/index re-exports aren't worth following. If the architecture still isn't clear after the entry points and one request path, say so and ask the user which component to focus on
 - **Note what you didn't explore** and why. Don't pretend you read everything
 
 ### Complexity Assessment
@@ -95,7 +94,7 @@ After exploration, internally classify:
 
 ## Phase 3: Verification & Adaptive Outline
 
-### Self-Verification (Do Not Skip)
+### Self-Verification
 
 Before generating any explanation, re-read the 2-3 most critical files and confirm:
 - Does your mental model match the actual control flow?
@@ -126,11 +125,9 @@ Use only sections that advance this user's goal.
 
 Based on what I found, here's what I'd cover:
 
-1. The Analogy
-2. Architecture Overview (Mermaid diagram)
-3. [Section selected based on complexity]
-4. [Section selected based on user's goal]
-5. Questions to Ask the Team
+1. [Section from the library above] — [why it serves your goal]
+2. [Section] — [why]
+...
 
 Want me to adjust this before I dive in?
 ```
