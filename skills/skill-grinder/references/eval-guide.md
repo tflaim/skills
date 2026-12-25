@@ -235,13 +235,13 @@ Verification: [For MECHANICAL: the exact command or check. For LLM-JUDGED: "agen
 Example (mechanical):
 
 ```
-EVAL 1: Word count
+EVAL 1: Required sections
 Type: MECHANICAL
-Question: Is the output between 150 and 400 words?
-Pass: Word count is >= 150 and <= 400
-Fail: Word count is outside that range
+Question: Does the output contain every required section header exactly once?
+Pass: Each header in the required list appears exactly once
+Fail: Any required header is missing or duplicated
 Applies to: all inputs
-Verification: wc -w output.txt | awk '{print ($1 >= 150 && $1 <= 400)}'
+Verification: for h in "## Overview" "## Risks"; do [ "$(grep -cxF "$h" output.md)" -eq 1 ] || { echo 0; exit; }; done; echo 1
 ```
 
 Example (LLM-judged):

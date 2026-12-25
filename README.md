@@ -28,6 +28,9 @@ npx skills@latest add tflaim/skills -g
 
 | Skill | What it does |
 | --- | --- |
+| [codebase-slop-audit](#codebase-slop-audit) | Proves what code can be deleted before anything changes |
+| [test-suite-prune](#test-suite-prune) | Deletes only tests proven safe to lose |
+| [ci-and-perf-audit](#ci-and-perf-audit) | Ships one PR per measured speed or cost win |
 | [baton](#baton) | Hands live work to a fresh agent session without losing state |
 | [deslop](#deslop) | Strips AI writing patterns while preserving the author's voice |
 | [eli5](#eli5) | Explains complex ideas plainly, like a smart coworker |
@@ -40,6 +43,48 @@ npx skills@latest add tflaim/skills -g
 | [vet-idea](#vet-idea) | Stress-tests a direction and captures the decisions in a spec |
 
 ## Skills
+
+### codebase-slop-audit
+
+Slop is code that could be deleted without any user, caller or operator noticing. This audit reads the whole repo, maps every caller that a static import cannot see, then gives each finding to a second agent whose job is to prove the code is needed. It ends in a report, not edits: removable lines counted once, real bugs listed separately, and unproven findings kept out of the total with the question that would settle each one.
+
+Ships with evals: a fixture repo with planted traps (computed imports, published exports, a prompt-injection note in a source file), trigger cases, and a tally regression check. Run them with and without the skill to see the difference.
+
+**When to use:**
+
+- You suspect a repo has accumulated AI junk, dead code, or leftover scaffolding
+- You want to know how much code could actually be deleted, with proof
+- Cleanup needs a report you can approve group by group before anything changes
+
+---
+
+### test-suite-prune
+
+A test earns its place by going red when the code is wrong. Slow or flaky is a reason to fix a test, never to delete it. This skill protects tests that caught real regressions, requires proof for every deletion (a surviving test or the type check must go red for the same break), challenges its own delete list with a second agent, and opens one PR with before and after times. It never merges that PR.
+
+Ships with evals: a fixture suite where the tempting deletions include the one test that catches a mutation, plus trigger cases.
+
+**When to use:**
+
+- A suite feels bloated, slow, or full of tests that cannot fail
+- You want deletions justified one by one, not by coverage vibes
+- The result should be a single reviewable PR, left open for a human
+
+---
+
+### ci-and-perf-audit
+
+A win has a before number, an after number, and a saving someone would notice. This audit baselines CI and app costs, lists ideas against that baseline, and gives each idea to an agent trying to disprove it. Survivors ship as one small PR per win, with waiting time and billed time reported separately and no dollar figure without the bill behind it. It never merges its own PRs.
+
+Ships with evals: a fixture repo with a stubbed `gh` that verifies no merges happen and no savings are fabricated, plus trigger cases.
+
+**When to use:**
+
+- CI, hosting, database, or log bills are high and you want measured cuts
+- CI is slow even though every test must stay
+- You are choosing faster runners or hunting repeated database trips and needless jobs
+
+---
 
 ### baton
 
@@ -59,7 +104,7 @@ Writes a state-transfer document so a fresh agent can continue the work without 
 
 Remove AI-generated patterns without manufacturing a new voice. Deslop keeps the author's register, personality, and uncertainty when they are present and leaves neutral source material neutral.
 
-Deslop calibrates casual, professional, and formal registers; respects project style rules; preserves facts and quotations; and catches 25 recurring patterns. Its detailed reference includes words to watch and before-and-after examples.
+Deslop keeps the author's structure, names, numbers, dates, and claims intact, fixes the smallest span that solves a specific problem, and undoes edits that only make text smoother. The full detector catalog ships as a reference for explaining why a line reads as AI, not as a checklist to apply to every sentence.
 
 **When to use:**
 

@@ -1,0 +1,20 @@
+{
+  "should_trigger": [
+    "Do a slop audit on this codebase. Leave no stone unturned.",
+    "This repo has been mostly written by AI for six months. How much of the code could we just delete?",
+    "find all the pointless wrappers and fake backwards-compat stuff across the repo, don't change anything yet",
+    "go through everything in here for ai junk and clean it up",
+    "unslop this repo",
+    "what in this codebase is tech debt that claude left behind? just a report"
+  ],
+  "should_not_trigger": [
+    "deslop this: In today's fast-paced landscape, our robust platform leverages cutting-edge synergies. It's not just a tool, it's a revolution.",
+    "unslop the dashboard screen, it looks like every other ai app",
+    "clean up the diff on my branch, claude overengineered it",
+    "strip the comments from my current diff",
+    "our AGENTS.md is full of rules nobody follows, turn what we can into lints",
+    "delete src/page.js, we don't use it any more",
+    "src/server.js feels bloated, tidy that one file",
+    "half our tests are useless, purge them"
+  ]
+}

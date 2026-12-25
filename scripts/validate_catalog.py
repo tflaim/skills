@@ -12,28 +12,33 @@ from pathlib import Path
 
 
 EXPECTED = {
-    "baton", "deslop", "eli5", "expert-review", "explain-system", "pr-preflight",
-    "pr-review-feedback", "skill-forge", "skill-grinder", "vet-idea",
+    "baton", "ci-and-perf-audit", "codebase-slop-audit", "deslop", "eli5",
+    "expert-review", "explain-system", "pr-preflight", "pr-review-feedback",
+    "skill-forge", "skill-grinder", "test-suite-prune", "vet-idea",
 }
 USER_INVOKED = {
     "baton", "eli5", "expert-review", "skill-forge", "skill-grinder", "vet-idea",
 }
 GROUPS = {
+    "Audits": ["codebase-slop-audit", "test-suite-prune", "ci-and-perf-audit"],
     "Software delivery": ["pr-preflight", "pr-review-feedback"],
     "Thinking and review": ["vet-idea", "expert-review", "explain-system"],
     "Agent operations": ["baton", "skill-grinder", "skill-forge"],
     "Writing": ["deslop", "eli5"],
 }
 TEXT_SUFFIXES = {".md", ".yaml", ".yml", ".json", ".py", ".txt"}
-FORBIDDEN_TEXT = {
-    "Care" + " AI": "company-specific product",
-    "Go" + "Daddy": "company identifier",
-    "gd" + "corp": "company identifier",
-    "skillopt" + "-framework": "private sibling dependency",
-    "pre-" + "grinder": "backup snapshot name",
-    "public-" + "eval": "local evaluation directory",
-    "domain-routed-" + "intent-analyzer": "local component identifier",
+# Generic leak patterns only: this file must not name any skill, tool, or
+# employer that is not part of the public catalog.
+FORBIDDEN_PATTERNS = {
+    r"~/(?:handoffs|notes|journal)\b": "personal home-directory path",
+    r"\b[A-Za-z0-9._%+-]+@(?!example\.com\b)[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b": "email address",
 }
+# References to skills by name are only allowed for skills in this catalog.
+SKILL_REFERENCE = re.compile(
+    r"`([a-z][a-z0-9]*(?:-[a-z0-9]+)+)`\s+skill\b"
+    r"|\bSkill\(([a-z][a-z0-9]*(?:-[a-z0-9]+)*)\)"
+    r"|\binvoke the `([a-z][a-z0-9]*(?:-[a-z0-9]+)+)`"
+)
 FORBIDDEN_NAMES = {".DS_Store", "__pycache__"}
 ANSI = re.compile(r"\x1b\[[0-?]*[ -/]*[@-~]")
 MARKDOWN_LINK = re.compile(r"\[[^\]]+\]\(([^)]+)\)")
@@ -187,9 +192,17 @@ def validate_static(root: Path) -> None:
             fail(f"{path.relative_to(root)} contains a machine-specific home path")
         if ("/" + "Projects" + "/") in text:
             fail(f"{path.relative_to(root)} contains a local project path")
-        for needle, label in FORBIDDEN_TEXT.items():
-            if needle.lower() in text.lower():
-                fail(f"{path.relative_to(root)} contains {label}: {needle}")
+        for pattern, label in FORBIDDEN_PATTERNS.items():
+            if re.search(pattern, text):
+                fail(f"{path.relative_to(root)} contains {label}")
+        if path.name != "validate_catalog.py":
+            for match in SKILL_REFERENCE.finditer(text):
+                referenced = next(group for group in match.groups() if group)
+                if referenced not in EXPECTED:
+                    fail(
+                        f"{path.relative_to(root)} references a skill "
+                        f"not in the public catalog: {referenced}"
+                    )
 
     for skill_dir in skill_dirs.values():
         for source in skill_dir.rglob("*.md"):

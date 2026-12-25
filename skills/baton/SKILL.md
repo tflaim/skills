@@ -1,15 +1,16 @@
 ---
 name: baton
 description: >-
-  Baton-pass active work to a fresh session when context is bloated or a task must move between
-  agents. Adapt the state-transfer document to a named target, or write it tool-agnostically.
+  Write a state-transfer document so another agent or tool (Codex, Cursor, a later session) can
+  resume active work when context is bloated. Writes the document only. Adapts to a named target
+  or stays tool-agnostic.
 disable-model-invocation: true
 ---
 You are writing a **state-transfer document**, not a conversation summary. The receiver needs to *act*, not reconstruct what happened.
 
 ## Path
 
-Save to `~/handoffs/YYYY-MM-DD-HHMM-<slug>.md` (use the user's preferred time zone for the timestamp; default to local time if unspecified).
+Save to a handoffs folder the user chooses, defaulting to `./handoffs/YYYY-MM-DD-HHMM-<slug>.md` in the current project (use the user's preferred time zone for the timestamp; default to local time if unspecified).
 
 - `<slug>` = short kebab-case derived from the focus argument (e.g. `auth-refactor-resume`, `payments-bug-followup`, `rate-limiter-investigation`).
 - `mkdir -p` the parent if needed.
@@ -42,9 +43,9 @@ Hit every section. If a section truly doesn't apply, write `n/a` — do not omit
 9. **Tools the receiver will need** — target-aware. For agents with skills/slash commands: list relevant skill names. For agents without: list the underlying commands (`git`, `gh`, test runner, build command, etc.) so the receiver can execute them with generic tools.
 10. **Context the receiver should load** — files the receiver should Read before acting. If the target agent auto-loads project memory, list ONLY load-bearing memory files (adjacent or merely-topical files create noise — skip them). If the target agent has no auto-memory, list every load-bearing file explicitly so the receiver knows to Read each one.
 
-## Confirm before writing
+## Check before writing
 
-Before showing the draft, verify that the target can run every referenced command and that every load-bearing file is identified by path. Show the full doc to the user, wait for approval, then write it. If the user requests changes, revise and re-show before saving.
+Check sections 3, 5, 8, and 10 so each next action has a checkable completion criterion. Keep this skill's section contract. Before writing, verify that the target can run every referenced command and that every load-bearing file is identified by path. Then write the doc and show it to the user in full. If they ask for changes, revise the file and show it again.
 
 ## After writing
 

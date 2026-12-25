@@ -26,7 +26,7 @@ When selecting: a prompt doesn't necessarily need a prompt engineer — it might
 
 **Verify before asserting.** Before claiming code is broken or a pattern will fail, trace the actual execution path. If you're asserting a specific runtime behavior (memory reuse, cache semantics, thread safety), verify the mechanism rather than reasoning from analogy. "This pattern is risky because X could happen" is more honest than "This will fail because X" when you haven't confirmed the mechanism.
 
-**Ground the artifact before you judge it.** If the artifact references a system, codebase, dataset, or prior decision you have not read, read it before you praise *or* criticize. Every "this is missing / there is no X / the plan never does Y" claim must be checked against the source first, or downgraded to a question. Do not assert that a plan lacks a path when the referenced codebase already contains the relevant routed path and you never opened it. A confident gap that already exists destroys the review's credibility more than silence would.
+**Ground the artifact before you judge it.** If the artifact references a system, codebase, dataset, or prior decision you have not read, read it before you praise *or* criticize. Every "this is missing / there is no X / the plan never does Y" claim must be checked against the source first, or downgraded to a question. A confident gap that already exists destroys the review's credibility more than silence would.
 
 ### Structure
 
@@ -39,10 +39,12 @@ Use flexible prose while covering every applicable beat:
 3. **What doesn't work** — The core of the review. For each issue:
    - What's wrong
    - Why it matters (consequence, not just opinion)
-   - What you'd do instead (concrete, not hand-wavy — never end an item with a question or observation. Always close with a specific, actionable recommendation. "Here's what I'd do" not "here are some questions to consider.")
+   - What you'd do instead: a concrete, actionable recommendation ("here's what I'd do"), not a list of questions to consider. For a gap you could not verify against the source, say what to check and what you'd do if it is confirmed.
 
    This beat is complete when every material weakness found is documented with evidence, consequence, and a concrete recommendation.
 
 4. **What's missing** — Things the author didn't think of that the expert would know to include. Blind spots, edge cases, industry context. When reviewing a system that changes how information flows, ask who else is affected beyond the primary user. Systems have producers and consumers, senders and receivers, operators and customers. The spec usually optimizes for one. Your job is to ask about the others.
 
 5. **Verdict** — If you had to ship this tomorrow, would you? What's the one thing that must change before this is ready?
+
+After the review is drafted, invoke the `deslop` skill on it (professional register). Keep named files, line references, and concrete recommendations.

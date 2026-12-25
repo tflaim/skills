@@ -16,7 +16,6 @@ from typing import Any, Iterable
 
 
 MODES = {"quality", "compression", "exploratory"}
-STATUSES = {"Found", "Accepted", "Promoted", "Compressed", "Rejected"}
 MANIFEST_SCHEMA = "skill-forge-run-v1"
 SCORE_SCHEMA = "skill-forge-score-v1"
 ADEQUACY_SCHEMA = "skill-forge-validation-adequacy-v1"
@@ -593,12 +592,12 @@ def command_decide(args: argparse.Namespace) -> int:
     if candidate.mandatory_failures:
         reason = "candidate has mandatory validation failures"
     elif mode == "exploratory":
-        if train_candidate and not train_candidate.mandatory_failures and train_candidate.score > train_current.score:
+        if train_candidate.score > train_current.score:
             status, reason = "Found", "train evidence improved; exploratory runs do not accept candidates"
     elif mode == "quality":
         if validation_delta > 0:
             status, reason = "Accepted", "strict held-out validation improvement"
-        elif validation_delta == 0 and train_candidate and train_candidate.score > train_current.score:
+        elif validation_delta == 0 and train_candidate.score > train_current.score:
             status, reason = "Found", "train improved but validation tied"
         else:
             reason = "no strict held-out validation improvement"

@@ -3,24 +3,47 @@
   "notGrouped": "bottom",
   "groupings": [
     {
+      "title": "Audits",
+      "description": "Prove what can be deleted, pruned, or sped up before changing anything.",
+      "skills": [
+        "codebase-slop-audit",
+        "test-suite-prune",
+        "ci-and-perf-audit"
+      ]
+    },
+    {
       "title": "Software delivery",
       "description": "Prepare and review changes before they ship.",
-      "skills": ["pr-preflight", "pr-review-feedback"]
+      "skills": [
+        "pr-preflight",
+        "pr-review-feedback"
+      ]
     },
     {
       "title": "Thinking and review",
       "description": "Stress-test ideas, review artifacts, and understand systems.",
-      "skills": ["vet-idea", "expert-review", "explain-system"]
+      "skills": [
+        "vet-idea",
+        "expert-review",
+        "explain-system"
+      ]
     },
     {
       "title": "Agent operations",
       "description": "Transfer work and improve agent skills.",
-      "skills": ["baton", "skill-grinder", "skill-forge"]
+      "skills": [
+        "baton",
+        "skill-grinder",
+        "skill-forge"
+      ]
     },
     {
       "title": "Writing",
       "description": "Make writing and explanations clearer, more human, and audience-appropriate.",
-      "skills": ["deslop", "eli5"]
+      "skills": [
+        "deslop",
+        "eli5"
+      ]
     }
   ]
 }
