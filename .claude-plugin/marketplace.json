@@ -1,0 +1,15 @@
+{
+  "name": "tflaim-skills",
+  "description": "Practical, eval-tested skills for AI coding agents.",
+  "owner": {
+    "name": "Thomas Flaim",
+    "url": "https://github.com/tflaim"
+  },
+  "plugins": [
+    {
+      "name": "tflaim-skills",
+      "source": "./",
+      "description": "Audits, software delivery, thinking and review, agent operations, writing, and film direction skills."
+    }
+  ]
+}

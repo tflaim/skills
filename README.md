@@ -6,7 +6,7 @@ Composable skills for AI coding agents, built from friction I kept hitting in re
 
 ## Installation
 
-Install the whole collection with the [skills CLI](https://www.skills.sh/docs/cli):
+Install the whole collection with the [skills CLI](https://www.skills.sh/docs/cli) (works across Claude Code, Codex, Cursor, Antigravity, and other Agent Skills runtimes):
 
 ```bash
 npx skills@latest add tflaim/skills
@@ -24,25 +24,47 @@ Install globally instead of in the current project:
 npx skills@latest add tflaim/skills -g
 ```
 
+Or install as a native Claude Code plugin:
+
+```bash
+/plugin marketplace add tflaim/skills
+/plugin install tflaim-skills@tflaim-skills
+```
+
 ## At a glance
 
-| Skill | What it does |
-| --- | --- |
-| [codebase-slop-audit](#codebase-slop-audit) | Proves what code can be deleted before anything changes |
-| [test-suite-prune](#test-suite-prune) | Deletes only tests proven safe to lose |
-| [ci-and-perf-audit](#ci-and-perf-audit) | Ships one PR per measured speed or cost win |
-| [baton](#baton) | Hands live work to a fresh agent session without losing state |
-| [deslop](#deslop) | Strips AI writing patterns while preserving the author's voice |
-| [eli5](#eli5) | Explains complex ideas plainly, like a smart coworker |
-| [expert-review](#expert-review) | Brings in the expert most likely to catch consequential mistakes |
-| [explain-system](#explain-system) | Builds a verified mental model of a technical system |
-| [friction](#friction) | Logs real tool, doc, and workflow obstacles without derailing the task |
-| [friction-triage](#friction-triage) | Clusters, verifies, and proposes fixes for logged agent friction |
-| [pr-preflight](#pr-preflight) | Checks repository readiness before work leaves the machine |
-| [pr-review-feedback](#pr-review-feedback) | Verifies reviewer claims before changing code or replying |
-| [skill-forge](#skill-forge) | Searches for skill improvements and gates promotion on held-out evidence |
-| [skill-grinder](#skill-grinder) | Runs controlled prompt mutations with anchored evaluation |
-| [vet-idea](#vet-idea) | Stress-tests a direction and captures the decisions in a spec |
+Skills marked **Manual** set `disable-model-invocation: true` (and `allow_implicit_invocation: false` for Codex), so they only run when you invoke them explicitly.
+
+| Skill | Trigger | What it does |
+| --- | --- | --- |
+| [codebase-slop-audit](#codebase-slop-audit) | Auto | Proves what code can be deleted before anything changes |
+| [test-suite-prune](#test-suite-prune) | Auto | Deletes only tests proven safe to lose |
+| [ci-and-perf-audit](#ci-and-perf-audit) | Auto | Ships one PR per measured speed or cost win |
+| [ui-crit](#ui-crit) | Auto | Runs a live web screen to catch and fix AI tells, lies, and broken behavior |
+| [pr-preflight](#pr-preflight) | Auto | Checks repository readiness before work leaves the machine |
+| [pr-review-feedback](#pr-review-feedback) | Auto | Verifies reviewer claims before changing code or replying |
+| [vet-idea](#vet-idea) | Manual (`/vet-idea`) | Stress-tests a direction and captures the decisions in a spec |
+| [deepen-prompt](#deepen-prompt) | Auto | Turns a task or prompt into a deeper, verifiable contract—without making it bigger |
+| [expert-review](#expert-review) | Manual (`/expert-review`) | Brings in the expert most likely to catch consequential mistakes |
+| [explain-system](#explain-system) | Auto | Builds a verified mental model of a technical system |
+| [baton](#baton) | Manual (`/baton`) | Hands live work to a fresh agent session without losing state |
+| [friction](#friction) | Auto | Logs real tool, doc, and workflow obstacles without derailing the task |
+| [friction-triage](#friction-triage) | Auto | Clusters, verifies, and proposes fixes for logged agent friction |
+| [skill-forge](#skill-forge) | Manual (`/skill-forge`) | Searches for skill improvements and gates promotion on held-out evidence |
+| [skill-grinder](#skill-grinder) | Manual (`/skill-grinder`) | Runs controlled prompt mutations with anchored evaluation |
+| [deslop](#deslop) | Auto | Strips AI writing patterns while preserving the author's voice |
+| [eli5](#eli5) | Manual (`/eli5`) | Explains complex ideas plainly, like a smart coworker |
+| [film-director](#film-director) | Auto | Directs original short films, launch videos, and ads from brief to checked master |
+| [find-the-story](#find-the-story) | Auto | Finds the human story and the moment that proves the change before scripting |
+| [first-viewing](#first-viewing) | Auto | Gives a first-time viewer's unaided reading of a film, demo, or deck |
+| [less-but-better](#less-but-better) | Auto | Decides what to cut or keep when an edit, script, or deck feels overexplained |
+
+## Requirements
+
+- **Python 3** (standard library only) for bundled helper scripts in `codebase-slop-audit`, `deepen-prompt`, `friction`, `friction-triage`, `skill-forge`, and `skill-grinder`.
+- **GitHub CLI (`gh`)** (optional) for PR workflows and CI metrics in `pr-preflight`, `pr-review-feedback`, `test-suite-prune`, and `ci-and-perf-audit`.
+- **Node.js + Playwright** (optional) for the bundled live-page runtime audit in `ui-crit`.
+- **FFmpeg / FFprobe** (optional) for local video inspection and delivery checks in `film-director`.
 
 ## Skills
 
@@ -88,6 +110,20 @@ Ships with evals: a fixture repo with a stubbed `gh` that verifies no merges hap
 
 ---
 
+### ui-crit
+
+Audits and fixes what makes an existing web screen look, behave, or read like an AI default—by running the actual page rather than only reviewing source code.
+
+Ranks findings by harm (**Blocked → False → Broken → Generated**), runs a bundled Playwright check for layout shifts, overflow, covered controls, focus, and wiring regressions, respects project taste rules (`.ui-crit/taste.md`), and verifies every fix with before/after screenshots and a regression pass.
+
+**When to use:**
+
+- A web screen, component, or dashboard feels generic, cluttered, or AI-generated
+- You want live runtime checks (layout shift, broken refresh/back, fake states) alongside visual and copy critique
+- You want an audit-only report or a surgical subtraction pass that preserves working voice and behavior
+
+---
+
 ### baton
 
 Writes a state-transfer document so a fresh agent can continue the work without reconstructing the conversation. It captures what matters, what has already been tried, the live repository state, the next concrete action, and the exact first prompt to paste into the new session.
@@ -99,6 +135,18 @@ Writes a state-transfer document so a fresh agent can continue the work without 
 - Context is bloating and you want a clean session without losing your place
 - You are handing work from one agent or runtime to another
 - You are pausing mid-task and need a reliable restart point
+
+---
+
+### deepen-prompt
+
+Turns a task or prompt into a deeper, expert-grade version—without enlarging its scope. It grounds itself in the workspace's actual raw material, answers four focused questions (what a top pro would do, the rawest material, concrete methods/tools, and an external check that can fail on a real mistake), and produces a tight rewritten prompt verified by its bundled pre-send checker.
+
+**When to use:**
+
+- You want a deeper, more rigorous version of a task without turning it into a sprawling project
+- You want to know what a top professional would start from, use, or verify before executing
+- You want a prompt backed by an external oracle instead of self-review
 
 ---
 
@@ -160,6 +208,51 @@ Builds the kind of mental model you can take into a meeting and reason with, rat
 - You are preparing for a technical discussion about an unfamiliar system
 - You are onboarding to a codebase or service
 - You need to understand failure modes before making a product or engineering decision
+
+---
+
+### film-director
+
+Directs original short films, launch videos, and ads from first concept through a verified, playable export. Works backward from the decisive shot, separates product behavior from user/tool work, proves risky sequences cheaply with rough cuts, and includes focused guides for visual language, continuity, performance, sound, production tools, and FFmpeg/FFprobe delivery checks.
+
+**When to use:**
+
+- You are developing a concept, treatment, storyboard, or recut for a short film, launch video, or ad
+- A cut feels confusing and you need to diagnose which shot broke cause-and-effect
+- You are producing and checking a final export for timing, continuity, and delivery
+
+---
+
+### find-the-story
+
+Finds the human story inside product specs, demos, interviews, or raw material before scripting a film, launch, talk, or page. Pitches competing story angles, identifies the single visible moment that proves the change, and keeps facts grounded in the source material.
+
+**When to use:**
+
+- You have a product demo, spec, or interview notes and need a real story before writing a script
+- You want competing story angles with a clear recommendation instead of a feature summary
+
+---
+
+### first-viewing
+
+Gives a first-time viewer's unaided reading of a film, ad, demo, storyboard, or presentation—capturing what came across, what stuck, and the exact point where a fresh viewer lost the thread, before jumping to diagnosis or repairs.
+
+**When to use:**
+
+- You are too close to a cut, demo, or deck and want an unprimed first impression
+- You want to see what a viewer actually inferred versus what the brief intended
+
+---
+
+### less-but-better
+
+Editorial subtraction for films, scripts, demos, decks, and ads that feel overproduced, cluttered, or overexplained. Tests removing one element at a time—redundant lines, shots, graphics, or sound—while defending tempting cuts that actually carry essential meaning.
+
+**When to use:**
+
+- A cut, demo, or presentation feels noisy, heavy, or overexplained
+- You want concrete cut-or-keep decisions with what carries the meaning afterward
 
 ---
 

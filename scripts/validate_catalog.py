@@ -12,20 +12,22 @@ from pathlib import Path
 
 
 EXPECTED = {
-    "baton", "ci-and-perf-audit", "codebase-slop-audit", "deslop", "eli5",
-    "expert-review", "explain-system", "friction", "friction-triage",
-    "pr-preflight", "pr-review-feedback", "skill-forge", "skill-grinder",
-    "test-suite-prune", "vet-idea",
+    "baton", "ci-and-perf-audit", "codebase-slop-audit", "deepen-prompt",
+    "deslop", "eli5", "expert-review", "explain-system", "film-director",
+    "find-the-story", "first-viewing", "friction", "friction-triage",
+    "less-but-better", "pr-preflight", "pr-review-feedback", "skill-forge",
+    "skill-grinder", "test-suite-prune", "ui-crit", "vet-idea",
 }
 USER_INVOKED = {
     "baton", "eli5", "expert-review", "skill-forge", "skill-grinder", "vet-idea",
 }
 GROUPS = {
-    "Audits": ["codebase-slop-audit", "test-suite-prune", "ci-and-perf-audit"],
+    "Audits": ["codebase-slop-audit", "test-suite-prune", "ci-and-perf-audit", "ui-crit"],
     "Software delivery": ["pr-preflight", "pr-review-feedback"],
-    "Thinking and review": ["vet-idea", "expert-review", "explain-system"],
+    "Thinking and review": ["vet-idea", "deepen-prompt", "expert-review", "explain-system"],
     "Agent operations": ["baton", "friction", "friction-triage", "skill-grinder", "skill-forge"],
     "Writing": ["deslop", "eli5"],
+    "Film and story": ["film-director", "find-the-story", "first-viewing", "less-but-better"],
 }
 TEXT_SUFFIXES = {".md", ".yaml", ".yml", ".json", ".py", ".txt"}
 # Generic leak patterns only: this file must not name any skill, tool, or
@@ -150,6 +152,16 @@ def validate_static(root: Path) -> None:
     grouped = [skill for skills in actual_groups.values() for skill in skills]
     if len(grouped) != len(set(grouped)) or set(grouped) != EXPECTED:
         fail("skills.sh.json must group each expected skill exactly once")
+
+    claude_marketplace = json.loads((root / ".claude-plugin" / "marketplace.json").read_text(encoding="utf-8"))
+    claude_plugin = json.loads((root / ".claude-plugin" / "plugin.json").read_text(encoding="utf-8"))
+    cursor_plugin = json.loads((root / ".cursor-plugin" / "plugin.json").read_text(encoding="utf-8"))
+    if not claude_marketplace.get("plugins") or claude_marketplace["plugins"][0].get("source") != "./":
+        fail(".claude-plugin/marketplace.json must point at './'")
+    if claude_plugin.get("name") != claude_marketplace["plugins"][0].get("name"):
+        fail(".claude-plugin/plugin.json name must match marketplace entry")
+    if cursor_plugin.get("skills") != "./skills/":
+        fail(".cursor-plugin/plugin.json must point skills at './skills/'")
 
     for name, directory in sorted(skill_dirs.items()):
         fields = parse_frontmatter(directory / "SKILL.md")

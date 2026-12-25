@@ -1,0 +1,4 @@
+interface:
+  display_name: "Less but Better"
+  short_description: "Find what to cut and what earns its place"
+  default_prompt: "Use $less-but-better to identify what this edit could lose, what to protect and how to tell the difference."

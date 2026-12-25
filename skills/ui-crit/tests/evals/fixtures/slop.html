@@ -1,0 +1,14 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Shipments</title>
+<style>body{font:16px system-ui;margin:24px;background:#F4F1EA}button,a{outline:none}nav button{border:0;background:none;padding:8px}nav button:hover{padding:8px 20px}
+.row{display:flex;gap:16px;padding:12px;margin:8px 0;border-left:4px solid #c63;border-radius:8px;background:#fff}.row span{flex:1}.wide{width:520px}.badge{background:#dfd;border-radius:9px;padding:2px 8px}
+#cover{position:absolute;right:20px;top:20px;width:160px;height:60px;background:#0001}#help{position:absolute;right:40px;top:30px}#hero{display:block}</style>
+<h1>Your shipments, finally calm</h1><p>Welcome back! Here is an overview of your shipments.</p>
+<div id="hero"></div>
+<nav role="tablist"><button role="tab" aria-selected="true">All</button><button role="tab" id="late" aria-selected="false">Late</button></nav>
+<div class="wide" id="list"><div class="row"><span>Order 1</span><b class="badge">Delivered</b><a href="#1">View</a></div><div class="row"><span>Order 2</span><b class="badge">Delayed</b><a href="#2">View</a></div></div>
+<button id="add">New event</button><button id="help">Help</button><div id="cover"></div>
+<script>
+setTimeout(()=>{hero.innerHTML='<div style="height:200px;background:#fc9">Banner</div>'},700);
+document.querySelectorAll('[role=tab]').forEach(t=>t.onclick=()=>document.querySelectorAll('[role=tab]').forEach(o=>o.setAttribute('aria-selected',o===t)));
+add.onclick=()=>{for(const n of ['New event','Create group']){const d=document.createElement('div');d.setAttribute('role','dialog');d.textContent=n;d.style='position:fixed;inset:30%;background:#fff';document.body.append(d)}};
+</script></html>

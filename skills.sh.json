@@ -4,11 +4,12 @@
   "groupings": [
     {
       "title": "Audits",
-      "description": "Prove what can be deleted, pruned, or sped up before changing anything.",
+      "description": "Prove what can be deleted, pruned, sped up, or fixed before changing anything.",
       "skills": [
         "codebase-slop-audit",
         "test-suite-prune",
-        "ci-and-perf-audit"
+        "ci-and-perf-audit",
+        "ui-crit"
       ]
     },
     {
@@ -21,9 +22,10 @@
     },
     {
       "title": "Thinking and review",
-      "description": "Stress-test ideas, review artifacts, and understand systems.",
+      "description": "Stress-test ideas, deepen prompts, review artifacts, and understand systems.",
       "skills": [
         "vet-idea",
+        "deepen-prompt",
         "expert-review",
         "explain-system"
       ]
@@ -45,6 +47,16 @@
       "skills": [
         "deslop",
         "eli5"
+      ]
+    },
+    {
+      "title": "Film and story",
+      "description": "Find the story, direct original shorts, test first impressions, and cut what does not earn its place.",
+      "skills": [
+        "film-director",
+        "find-the-story",
+        "first-viewing",
+        "less-but-better"
       ]
     }
   ]
