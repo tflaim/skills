@@ -26,7 +26,7 @@ Record friction when something *outside the task itself* costs you a retry, work
 1. **Cap:** At most **2 records per task**; pick the worst two.
 2. **Timing:** Record right after you work around the obstacle, then keep going. Before your final response, do one quick look-back for any qualifying obstacle you missed.
 3. **Separate reporting from fixing:** Do not stop to fix environment, tool, or doc problems mid-task unless the fix is trivial and already in scope.
-4. **Stay quiet:** Do not mention logging friction to the user unless the obstacle actually blocked their request.
+4. **Keep it brief:** Do not derail the reply with logging boilerplate; only surface friction details when the obstacle affected the user's request or they ask.
 5. **Non-blocking:** If appending to the log fails, ignore the error and continue the task. Never retry a failed log write.
 6. **Local only:** Keep reports in the local log. Never file GitHub issues, vendor reports, or external messages without explicit user approval.
 7. **No secrets:** Never include tokens, API keys, passwords, cookies, auth headers, private emails, or raw environment dumps. The script redacts common patterns, but it is a backstop: leave them out yourself.
@@ -65,4 +65,4 @@ Adapt the example's record values with valid Python string quoting; never insert
 
 Inspect the captured receipt. Count the write as successful only when it is exactly `logged fr_` followed by eight hexadecimal characters. A missing, malformed, or `friction not logged: ...` receipt means success was not established; the receipt validator emits nothing for an unconfirmed result and keeps logging non-blocking. Do not claim a record was saved without that receipt.
 
-Make one append attempt per selected obstacle. If the pipe, logger, permission request, or receipt check fails or leaves the result uncertain, stop logging that obstacle and continue the main task. Do not retry, change permission/temp settings, change the log destination, or switch execution routes. Preserve the two-record task cap and the host-feedback exception above. Keep receipts local; the stay-quiet rule still applies.
+Make one append attempt per selected obstacle. If the pipe, logger, permission request, or receipt check fails or leaves the result uncertain, stop logging that obstacle and continue the main task. Do not retry, change permission/temp settings, change the log destination, or switch execution routes. Preserve the two-record task cap and the host-feedback exception above. Keep receipts local and keep any mention brief.
