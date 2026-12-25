@@ -260,7 +260,7 @@ Editorial subtraction for films, scripts, demos, decks, and ads that feel overpr
 
 Logs structured friction records when a tool, CLI, connector, skill, doc, or workflow gets in the way during a task—without derailing the work.
 
-It caps logging at two records per task, stays quiet unless the obstacle blocked the request, redacts common secret patterns, fingerprints recurring symptoms, and always exits `0` so a logging failure never breaks the main task.
+It caps logging at two records per task, keeps logging non-intrusive unless the obstacle affected the request, redacts common secret patterns, fingerprints recurring symptoms, and always exits `0` so a logging failure never breaks the main task.
 
 **When to use:**
 

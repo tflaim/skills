@@ -15,4 +15,4 @@ Runner prices and included minutes change and comparison sites disagree. Read ea
 
 A new runner host can see the code and the job's secrets. Installing its GitHub App, signing up or adding billing is the user's step. Bring them the comparison and the expected saving, and rate it high risk.
 
-For a worked example of parallel multi-platform releases, read the workflows in the public T3 Code repo (`pingdotgg/t3code`).
+For parallel multi-platform releases, fan out per-target builds in a matrix that uploads artifacts and run a single downstream publish job once every target succeeds.
