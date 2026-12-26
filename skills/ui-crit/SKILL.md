@@ -88,6 +88,8 @@ Lead with both grades and the top task, then:
 | Rule | Rank | Found | Fixed or proposed |
 | --- | --- | --- | --- |
 
-Add the sections that have content: **Rewritten** (old → new copy, and why the old line failed the voice test), **Behavior changed**, **Kept on purpose**, **Ask first**, **Waived**. Always include **Not checked**; only checks you ran this session count as passed.
+Add the sections that have content: **Rewritten** (old → new copy, and why the old line failed the voice test), **Behavior changed**, **Kept on purpose**, **Your call**, **Ask first**, **Waived**. Always include **Not checked**; only checks you ran this session count as passed.
+
+**Your call**: choices you made while fixing that no rule, token or taste file settled, each with the options you considered. These are already applied; **Ask first** is for changes waiting on permission.
 
 If the user rejects a finding as a deliberate choice, offer to record it in `.ui-crit/taste.md`.
