@@ -1,0 +1,14 @@
+{
+  "should_trigger": [
+    "I just added a rule to AGENTS.md, how do I know fresh agents will actually follow it?",
+    "The agent ignored the instruction in CLAUDE.md again. Is the wording wrong or is it buried?",
+    "Prove this SKILL.md edit changes behaviour before we ship it.",
+    "Run a treatment versus control check on this rules-file change."
+  ],
+  "should_not_trigger": [
+    "Write me a new AGENTS.md for this repo from scratch.",
+    "Review this pull request for bugs.",
+    "The tests are flaky, figure out why.",
+    "Summarize what this instruction file says."
+  ]
+}

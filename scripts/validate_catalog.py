@@ -13,7 +13,8 @@ from pathlib import Path
 
 EXPECTED = {
     "baton", "ci-and-perf-audit", "codebase-slop-audit", "deepen-prompt",
-    "deslop", "eli5", "expert-review", "explain-system", "film-director",
+    "deslop", "eli5", "eval-instructions", "expert-review", "explain-system",
+    "film-director",
     "find-the-story", "first-viewing", "friction", "friction-triage",
     "less-but-better", "pr-preflight", "pr-review-feedback", "skill-forge",
     "skill-grinder", "test-suite-prune", "ui-crit", "vet-idea",
@@ -25,7 +26,7 @@ GROUPS = {
     "Audits": ["codebase-slop-audit", "test-suite-prune", "ci-and-perf-audit", "ui-crit"],
     "Software delivery": ["pr-preflight", "pr-review-feedback"],
     "Thinking and review": ["vet-idea", "deepen-prompt", "expert-review", "explain-system"],
-    "Agent operations": ["baton", "friction", "friction-triage", "skill-grinder", "skill-forge"],
+    "Agent operations": ["baton", "friction", "friction-triage", "eval-instructions", "skill-grinder", "skill-forge"],
     "Writing": ["deslop", "eli5"],
     "Film and story": ["film-director", "find-the-story", "first-viewing", "less-but-better"],
 }

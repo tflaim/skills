@@ -50,6 +50,7 @@ Skills marked **Manual** set `disable-model-invocation: true` (and `allow_implic
 | [baton](#baton) | Manual (`/baton`) | Hands live work to a fresh agent session without losing state |
 | [friction](#friction) | Auto | Logs real tool, doc, and workflow obstacles without derailing the task |
 | [friction-triage](#friction-triage) | Auto | Clusters, verifies, and proposes fixes for logged agent friction |
+| [eval-instructions](#eval-instructions) | Auto | Proves an instruction edit changes fresh-agent behaviour, treatment versus control |
 | [skill-forge](#skill-forge) | Manual (`/skill-forge`) | Searches for skill improvements and gates promotion on held-out evidence |
 | [skill-grinder](#skill-grinder) | Manual (`/skill-grinder`) | Runs controlled prompt mutations with anchored evaluation |
 | [deslop](#deslop) | Auto | Strips AI writing patterns while preserving the author's voice |
@@ -281,6 +282,20 @@ Records are treated as untrusted data and closures are written to a separate `re
 - You want to review accumulated agent friction and pick the top fixes
 - You want recurring obstacles clustered, independently verified, and checked for regressions
 - You want a structured triage pass that closes resolved records with evidence
+
+---
+
+### eval-instructions
+
+Changed `AGENTS.md`? Run fresh agents with and without the edit. This skill turns an instruction change into a small experiment: name one observable behaviour, write 3 probes that should trigger it without naming it plus 1 near-miss that should not, run treatment and control arms in fresh agents, and score what they actually did.
+
+Ship only when treatment is 3/3, the near-miss passes, and control is below treatment. If control also passes, the edit is dead weight. If treatment misses, reword the pointer before moving the text.
+
+**When to use:**
+
+- You edited `AGENTS.md`, `CLAUDE.md`, a `SKILL.md`, or a rules file and want proof it works
+- An agent ignored an instruction and you need to know whether the wording or the placement is at fault
+- You suspect an instruction is dead weight and want a control group before deleting it
 
 ---
 
